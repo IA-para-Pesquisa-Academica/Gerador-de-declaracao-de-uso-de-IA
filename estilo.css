@@ -1,0 +1,571 @@
+/* Paleta de diretrizes/06 §3, a mesma do livro e dos slides: preto, azul-
+   marinho escuro e cinza. A cor não carrega significado — nada aqui se
+   distingue só pelo matiz, o que mantém a página legível em impressão
+   monocromática e para quem tem daltonismo. */
+
+/* Dois temas. O claro é o padrão do texto impresso; o escuro é a paleta da
+   capa do livro — fundo #060A11, azul #4E86BE —, não um claro invertido por
+   filtro. O tema segue o sistema até a pessoa escolher; a escolha é a única
+   coisa que esta página guarda, e está dita no texto de privacidade. */
+
+:root {
+  --tinta:    #0F1823;
+  --forte:    #0A0F18;
+  --marinho:  #15365C;
+  --cinza:    #56606E;
+  --linha:    #D8DEE6;
+  --fundo:    #FFFFFF;
+  --papel:    #F6F8FA;
+  --alerta:   #8A4B10;
+  /* Fundo da caixa de avisos. Precisa de variável própria, e não de --papel,
+     porque o tom quente é o que diz "atenção" antes de a pessoa ler a frase. */
+  --aviso-fundo: #FBF6F0;
+  /* Tinta sobre fundo de acento. No claro o acento é escuro e o branco serve;
+     no escuro o acento clareia e o branco deixa de servir — 3,83:1 em repouso
+     e 1,09:1 sob o cursor, onde o fundo vira --forte, quase branco. */
+  --btn-tinta: #FFFFFF;
+  --max:      46rem;
+
+  /* a arte do topo é escura nos dois temas, como a capa */
+  --capa-fundo:  #060A11;
+  --capa-tinta:  #F2F5F9;
+  --capa-fraco:  #9FB0C6;
+  --capa-acento: #4E86BE;
+  --capa-grade:  #16202F;
+}
+
+html[data-tema="escuro"] {
+  --tinta:    #E6ECF3;
+  --forte:    #F2F5F9;
+  --marinho:  #4E86BE;
+  --cinza:    #9FB0C6;
+  --linha:    #22303F;
+  --fundo:    #0B111A;
+  --papel:    #111A26;
+  --alerta:   #E09A4E;
+  --aviso-fundo: #2A1E14;
+  --btn-tinta: #0B111A;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-tema="claro"]) {
+    --tinta:    #E6ECF3;
+    --forte:    #F2F5F9;
+    --marinho:  #4E86BE;
+    --cinza:    #9FB0C6;
+    --linha:    #22303F;
+    --fundo:    #0B111A;
+    --papel:    #111A26;
+    --alerta:   #E09A4E;
+    --aviso-fundo: #2A1E14;
+    --btn-tinta: #0B111A;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* As regras de campo abaixo declaram display, e display vence o atributo
+   hidden. Sem esta linha, o campo livre de "Outro" aparece sempre. */
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 0 1.25rem 4rem;
+  font-family: "Inter", "Source Sans 3", -apple-system,
+               "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--tinta);
+  background: var(--fundo);
+  letter-spacing: -0.005em;
+}
+
+main, header, footer { max-width: var(--max); margin: 0 auto; }
+
+/* ───────────────────────────────────────────── cabeçalho ── */
+
+/* .topo é irmão de <main>, não filho — então a regra acima, que confina
+   main/header/footer em --max e os centra, não o alcançava. A faixa de
+   privacidade saía com a largura inteira da janela, desalinhada do cabeçalho
+   acima e do conteúdo abaixo, e com a linha correndo muito além da medida
+   legível. É o que estava mal-formatado no site. */
+.topo {
+  padding: 2.5rem 0 1.5rem;
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.faixa {
+  height: 4px;
+  background: var(--marinho);
+  width: 100%;
+  margin-bottom: 1.6rem;
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+  color: var(--forte);
+  margin: 0 0 0.6rem;
+}
+
+.sub { margin: 0 0 1.2rem; color: var(--cinza); }
+.sub strong { color: var(--tinta); font-weight: 600; }
+
+.privacidade {
+  border-left: 3px solid var(--marinho);
+  background: var(--papel);
+  padding: 0.85rem 1rem;
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--tinta);
+}
+
+.privacidade p { margin: 0; }
+.privacidade p + p { margin-top: 0.6rem; }
+
+/* ───────────────────────────────────────────── seções ───── */
+
+section { margin: 2.6rem 0; }
+
+h2 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--marinho);
+  margin: 0 0 0.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.num {
+  display: inline-block;
+  min-width: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: var(--forte);
+  border-bottom: 2px solid var(--marinho);
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.ajuda {
+  color: var(--cinza);
+  font-size: 0.9rem;
+  margin: 0 0 1.1rem;
+}
+
+.ajuda em, .ajuda strong { color: var(--tinta); }
+
+/* ───────────────────────────────────────────── campos ───── */
+
+label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cinza);
+  margin-bottom: 0.9rem;
+}
+
+.opcional { font-weight: 400; text-transform: none; }
+
+input[type="text"], input[type="email"], textarea, select {
+  color-scheme: light dark;
+  display: block;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--tinta);
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+}
+
+input[type="text"]:focus, input[type="email"]:focus, textarea:focus {
+  outline: 2px solid var(--marinho);
+  outline-offset: -1px;
+  border-color: var(--marinho);
+}
+
+.linha { display: flex; gap: 1rem; flex-wrap: wrap; }
+.linha > label { flex: 1 1 14rem; }
+
+/* ───────────────────────────────────────── ferramenta ───── */
+
+.ferramenta {
+  border: 1px solid var(--linha);
+  border-left: 3px solid var(--marinho);
+  padding: 1.1rem 1.1rem 0.4rem;
+  margin-bottom: 1.1rem;
+  background: var(--fundo);
+}
+
+.ferramenta header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.9rem;
+}
+
+.ferramenta h3 {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cinza);
+}
+
+.remover {
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--cinza);
+  cursor: pointer;
+  padding: 0.1rem 0.3rem;
+  border-bottom: 1px solid var(--linha);
+}
+.remover:hover { color: var(--alerta); border-bottom-color: var(--alerta); }
+
+.grupo { margin: 0.2rem 0 1rem; }
+
+.grupo > .rotulo {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cinza);
+  margin-bottom: 0.45rem;
+}
+
+.caixas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  gap: 0.15rem 1rem;
+}
+
+.chk {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--tinta);
+  margin: 0;
+  padding: 0.18rem 0;
+  cursor: pointer;
+}
+
+.chk input { margin: 0.28rem 0 0; flex: 0 0 auto; accent-color: var(--marinho); }
+.chk span { line-height: 1.35; }
+.chk .disp { display: block; font-size: 0.76rem; color: var(--cinza); }
+
+.chk.destaque {
+  font-size: 0.95rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+}
+
+.radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--tinta);
+  margin: 0 1.1rem 0 0;
+  cursor: pointer;
+}
+.radio input { accent-color: var(--marinho); }
+
+fieldset {
+  border: none;
+  border-top: 1px solid var(--linha);
+  padding: 0.6rem 0 0;
+  margin: 0 0 1rem;
+}
+
+legend {
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  padding: 0;
+}
+
+.opcoes { margin-bottom: 1.2rem; }
+
+/* ───────────────────────────────────────────── saída ────── */
+
+#saida {
+  min-height: 17rem;
+  font-family: "JetBrains Mono", "Fira Code", ui-monospace,
+               "SF Mono", Menlo, monospace;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  background: var(--papel);
+  resize: vertical;
+}
+
+.acoes { display: flex; align-items: center; gap: 0.7rem; margin-top: 0.8rem; }
+
+.btn {
+  font: inherit;
+  display: inline-block;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--btn-tinta);
+  background: var(--marinho);
+  border: 1px solid var(--marinho);
+  border-radius: 2px;
+  padding: 0.5rem 1.1rem;
+  cursor: pointer;
+}
+.btn:hover { background: var(--forte); border-color: var(--forte); }
+
+.btn.secundario { color: var(--marinho); background: transparent; }
+.btn.secundario:hover { color: var(--btn-tinta); background: var(--marinho); }
+
+.aviso-copia { font-size: 0.85rem; color: var(--marinho); font-weight: 600; }
+
+/* A cor da tinta vai declarada, e não herdada: esta caixa tem fundo próprio,
+   então deixar a cor do texto por conta do contexto é como o tema escuro
+   quebrou da primeira vez — creme fixo com tinta clara herdada, 1,11:1. */
+.avisos {
+  border-left: 3px solid var(--alerta);
+  background: var(--aviso-fundo);
+  color: var(--tinta);
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 1rem;
+  font-size: 0.88rem;
+}
+.avisos ul { margin: 0; padding-left: 1.1rem; }
+.avisos li { margin: 0.2rem 0; }
+
+/* ───────────────────────────────────────────── rodapé ───── */
+
+.rodape-nota ul { padding-left: 1.1rem; font-size: 0.92rem; }
+.rodape-nota li { margin: 0.45rem 0; }
+
+footer {
+  border-top: 1px solid var(--linha);
+  margin-top: 3rem;
+  padding-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--cinza);
+}
+footer p { margin: 0.3rem 0; }
+footer strong { color: var(--tinta); }
+.versao { font-size: 0.78rem; }
+
+/* ───────────────────────────────────────────── impressão ── */
+
+@media print {
+  body { font-size: 11pt; }
+  section:not(:last-of-type), .acoes, .faixa, button { display: none; }
+  #saida { border: none; background: none; min-height: 0; height: auto; }
+}
+
+
+/* ───────────────────────────────── topo com a arte da capa ── */
+
+.capa {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 1.6rem auto 2rem;
+  padding: 1.5rem 1.4rem;
+  border-radius: 10px;
+  color: var(--capa-tinta);
+  background:
+    radial-gradient(120% 140% at 88% 8%, #11213A 0%, rgba(6,10,17,0) 62%),
+    var(--capa-fundo);
+  border: 1px solid #16202F;
+}
+
+.capa .marca {
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  border-radius: 8px;
+  display: block;
+}
+
+.capa-texto { min-width: 0; }
+
+.capa .serie {
+  margin: 0 0 .35rem;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--capa-acento);
+}
+
+.capa h1 {
+  margin: 0 0 .3rem;
+  color: var(--capa-tinta);
+  font-size: 1.6rem;
+}
+
+.capa .sub { margin: 0; color: var(--capa-fraco); font-size: .92rem; }
+.capa .sub strong { color: var(--capa-tinta); }
+
+.tema {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  color: var(--capa-fraco);
+  background: transparent;
+  border: 1px solid #22303F;
+  border-radius: 7px;
+}
+.tema:hover { color: var(--capa-tinta); border-color: var(--capa-acento); }
+.tema svg { width: 17px; height: 17px; fill: currentColor; }
+.tema .lua { display: none; }
+html[data-tema="escuro"] .tema .sol { display: none; }
+html[data-tema="escuro"] .tema .lua { display: block; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-tema="claro"]) .tema .sol { display: none; }
+  html:not([data-tema="claro"]) .tema .lua { display: block; }
+  html[data-tema="claro"] .tema .sol { display: block; }
+  html[data-tema="claro"] .tema .lua { display: none; }
+}
+
+@media (max-width: 30rem) {
+  .capa { flex-direction: column; align-items: flex-start; }
+  .capa h1 { font-size: 1.35rem; }
+}
+
+/* ───────────────────────────────── onde conseguir ─────────── */
+
+.onde, .atos { border-top: 1px solid var(--linha); padding-top: 1.6rem; }
+
+.lojas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: .6rem;
+  margin: 1rem 0;
+}
+
+.loja {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .65rem .8rem;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  color: var(--tinta);
+  text-decoration: none;
+  background: var(--fundo);
+}
+.loja:hover { border-color: var(--marinho); color: var(--marinho); background: var(--papel); }
+
+/* O rótulo é coluna, e nome e descrição são bloco: sem isto os dois colam
+   numa linha só ("GitHubfontes, scripts e errata"). */
+.loja span { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+.loja strong { display: block; font-size: .92rem; font-weight: 600; }
+.loja em {
+  display: block;
+  font-style: normal;
+  font-size: .76rem;
+  line-height: 1.3;
+  color: var(--cinza);
+}
+.loja .icone { flex: 0 0 22px; width: 22px; height: 22px; fill: currentColor; }
+
+.redes { display: flex; gap: .5rem; }
+.redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  color: var(--cinza);
+  background: var(--fundo);
+}
+.redes a:hover { border-color: var(--marinho); color: var(--marinho); background: var(--papel); }
+.redes .icone { width: 20px; height: 20px; fill: currentColor; }
+
+/* campo livre que acompanha um select em "Outro" */
+.outro { margin-top: .45rem; }
+
+/* selo "em breve": o link existe, o destino ainda não */
+.selo-breve {
+  align-self: flex-start;
+  margin-top: .2rem;
+  padding: .05rem .4rem;
+  font-size: .64rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--cinza);
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+}
+a.em-breve { cursor: default; opacity: .72; }
+a.em-breve:hover {
+  border-color: var(--linha);
+  color: var(--cinza);
+  background: var(--fundo);
+}
+.redes a.em-breve { position: relative; }
+.redes a.em-breve::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--alerta);
+}
+
+/* ─────────────────────────────────── formulário de interesse ── */
+
+#interesse { border-top: 1px solid var(--linha); padding-top: 1.6rem; }
+
+.form-interesse { margin-top: 1.2rem; }
+.form-interesse textarea { width: 100%; }
+.form-interesse .grupo { margin: 1.1rem 0; }
+
+.privacidade.destino {
+  border-left-color: var(--alerta);
+  font-size: .9rem;
+}
+
+.form-interesse .obrigatorio,
+.form-interesse .opcional {
+  font-weight: 400;
+  font-size: .76rem;
+  color: var(--cinza);
+  text-transform: none;
+}
+.form-interesse .obrigatorio { color: var(--alerta); }
+
+#resposta-interesse { display: none; }
+
+.estado-avisos { margin: 0 0 0 .6rem; font-size: .88rem; color: var(--cinza); }
+.estado-avisos.bom { color: var(--marinho); }
+.estado-avisos.ruim { color: var(--alerta); }
