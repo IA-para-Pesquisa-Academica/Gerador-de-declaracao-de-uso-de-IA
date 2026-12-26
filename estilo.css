@@ -379,7 +379,7 @@ footer a:hover { color: var(--forte); }
 
 @media print {
   body { font-size: 11pt; }
-  section:not(:last-of-type), .acoes, .faixa, button { display: none; }
+  section:not(:last-of-type), .acoes, .faixa, .barra-redes, button { display: none; }
   #saida { border: none; background: none; min-height: 0; height: auto; }
 }
 
@@ -460,6 +460,66 @@ html[data-tema="escuro"] .tema .lua { display: block; }
 @media (max-width: 30rem) {
   .capa { flex-direction: column; align-items: flex-start; }
   .capa h1 { font-size: 1.35rem; }
+}
+
+/* ───────────────────────────────── barra de redes no topo ─── */
+
+.barra-redes {
+  max-width: var(--max);
+  margin: -1.15rem auto 0;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+}
+
+.barra-redes + .topo { padding-top: 1.25rem; }
+
+.barra-redes-cta {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--cinza);
+}
+.barra-redes-cta strong { color: var(--forte); font-weight: 600; }
+
+.barra-redes .redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.barra-redes .redes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: auto;
+  height: auto;
+  padding: 0.36rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--tinta);
+  background: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+}
+
+.barra-redes .redes a:hover {
+  border-color: var(--marinho);
+  color: var(--marinho);
+  background: var(--fundo);
+}
+
+.barra-redes .redes .icone {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  fill: currentColor;
 }
 
 /* ───────────────────────────────── onde conseguir ─────────── */
