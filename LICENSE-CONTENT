@@ -1,0 +1,47 @@
+Licença do conteúdo e dos textos — CC BY 4.0
+=============================================
+
+Copyright (c) 2026 Frederico Schmitt Kremer
+
+Este repositório utiliza licenciamento duplo para separar código-fonte de
+conteúdo textual:
+
+1. Código-fonte (MIT)
+   Os arquivos de código (`index.html`, `estilo.css`, `app.js`, `tema.js` e
+   `links.js`) são licenciados sob a Licença MIT. O texto integral consta no
+   arquivo `LICENSE` na raiz deste repositório.
+
+2. Textos, interface e documentação (CC BY 4.0)
+   Os textos da interface, as notas explicativas, os modelos de redação da
+   declaração gerada e a documentação (`README.md`) são licenciados sob a
+   licença Creative Commons Atribuição 4.0 Internacional (CC BY 4.0).
+
+   Você pode compartilhar (copiar e redistribuir o material em qualquer
+   suporte ou formato) e adaptar (remixar, transformar e criar a partir do
+   material) para qualquer fim, desde que atribua o devido crédito, forneça
+   um link para a licença e indique se foram feitas alterações.
+
+   Resumo da licença (pt-BR):
+     https://creativecommons.org/licenses/by/4.0/deed.pt-br
+
+   Texto jurídico integral (Legal Code):
+     https://creativecommons.org/licenses/by/4.0/legalcode
+
+3. Exceções e materiais de terceiros
+   - Atos normativos oficiais: os textos e dispositivos das Portarias do CNPq
+     (nº 2.664/2026 e nº 3.004/2026) e da CAPES (nº 494/2026) são atos
+     oficiais públicos e não são objeto de proteção autoral (Lei nº 9.610/1998,
+     art. 8º, IV).
+   - Declarações geradas pelo usuário: o texto produzido a partir do
+     preenchimento do formulário pode ser copiado, editado e incluído
+     livremente em artigos, teses, dissertações, projetos e relatórios, sem
+     obrigação de citação desta ferramenta.
+   - Ícones de marca na seção de redes: provenientes do projeto Simple Icons,
+     em domínio público (CC0 1.0 Universal).
+
+Atribuição sugerida para reutilização ou adaptação
+--------------------------------------------------
+Baseado no Gerador de declaração de uso de IA, de Frederico Schmitt Kremer
+(projeto IA para Pesquisa Acadêmica), licenciado sob MIT (código) e
+CC BY 4.0 (textos):
+https://ia-para-pesquisa-academica.github.io/Gerador-de-declaracao-de-uso-de-IA/

@@ -33,6 +33,24 @@ que leva a ela. Na publicação a subpasta sobe para a raiz e o índice fica de
 fora: o gerador é a página inicial, e o endereço não carrega um
 `/declaracao-ia/` a mais.
 
+## Licença
+
+Este repositório adota licenciamento duplo:
+
+- **Código-fonte** (`index.html`, `estilo.css`, `app.js`, `tema.js`, `links.js`):
+  [**MIT**](LICENSE).
+- **Textos da interface, modelos de redação e documentação**:
+  [**CC BY 4.0**](https://creativecommons.org/licenses/by/4.0/deed.pt-br)
+  (detalhes em [`LICENSE-CONTENT`](LICENSE-CONTENT)).
+- **Atos normativos e saídas geradas**: os textos das portarias do CNPq e da
+  CAPES são atos oficiais públicos (Lei nº 9.610/1998, art. 8º, IV). O texto da
+  declaração produzido por quem preenche o formulário pode ser copiado, editado
+  e incluído livremente em trabalhos, projetos e relatórios, sem obrigação de
+  citação desta ferramenta.
+
+Instituições e docentes podem indicar esta página ou adaptar o gerador para uso
+didático, mantendo o crédito ao autor e o link para a versão original.
+
 ## Sobre
 
 Parte do projeto **IA para Pesquisa** (@ia_para_pesquisa), dedicado ao

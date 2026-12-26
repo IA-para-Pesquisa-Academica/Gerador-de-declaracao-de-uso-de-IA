@@ -367,6 +367,12 @@ footer {
 }
 footer p { margin: 0.3rem 0; }
 footer strong { color: var(--tinta); }
+footer a {
+  color: var(--marinho);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+footer a:hover { color: var(--forte); }
 .versao { font-size: 0.78rem; }
 
 /* ───────────────────────────────────────────── impressão ── */
