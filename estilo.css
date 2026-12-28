@@ -701,12 +701,20 @@ dialog.modal-novidades::backdrop {
 }
 
 .modal-novidades h2 {
+  display: block;
   margin: 0 2rem 0.65rem 0;
   font-size: 1.12rem;
-  line-height: 1.35;
+  line-height: 1.38;
   color: var(--forte);
 }
-.modal-novidades h2 strong { color: var(--marinho); }
+.modal-novidades h2 a {
+  color: var(--marinho);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+.modal-novidades h2 a:hover { opacity: 0.82; }
 
 .modal-ajuda {
   margin: 0 0 1.1rem;
