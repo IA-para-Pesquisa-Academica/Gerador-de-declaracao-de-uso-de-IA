@@ -379,7 +379,7 @@ footer a:hover { color: var(--forte); }
 
 @media print {
   body { font-size: 11pt; }
-  section:not(:last-of-type), .acoes, .faixa, .barra-redes, button { display: none; }
+  section:not(:last-of-type), .acoes, .faixa, .barra-redes, dialog, button { display: none !important; }
   #saida { border: none; background: none; min-height: 0; height: auto; }
 }
 
@@ -635,3 +635,96 @@ a.em-breve:hover {
 .estado-avisos { margin: 0 0 0 .6rem; font-size: .88rem; color: var(--cinza); }
 .estado-avisos.bom { color: var(--marinho); }
 .estado-avisos.ruim { color: var(--alerta); }
+
+/* ─────────────────────────────────── modal de novidades ─────── */
+
+.btn-novidades-topo {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.7rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--marinho);
+  background: var(--fundo);
+  border: 1px solid var(--marinho);
+  border-radius: 6px;
+}
+.btn-novidades-topo:hover {
+  color: var(--btn-tinta);
+  background: var(--marinho);
+}
+
+dialog.modal-novidades {
+  width: min(30rem, calc(100% - 2rem));
+  padding: 0;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  background: var(--fundo);
+  color: var(--tinta);
+  box-shadow: 0 20px 50px rgba(6, 10, 17, 0.38);
+}
+
+dialog.modal-novidades::backdrop {
+  background: rgba(6, 10, 17, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.modal-caixa {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.35rem;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--cinza);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+}
+.modal-fechar:hover {
+  color: var(--forte);
+  border-color: var(--linha);
+  background: var(--papel);
+}
+
+.modal-novidades h2 {
+  margin: 0 2rem 0.65rem 0;
+  font-size: 1.12rem;
+  line-height: 1.35;
+  color: var(--forte);
+}
+.modal-novidades h2 strong { color: var(--marinho); }
+
+.modal-ajuda {
+  margin: 0 0 1.1rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--cinza);
+}
+
+.modal-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.modal-estado {
+  margin: 0.65rem 0 0;
+  min-height: 1.25em;
+}
+
+#resposta-novidades { display: none; }

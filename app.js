@@ -792,4 +792,87 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#baixar").addEventListener("click", baixar);
 
   gerar();
+  iniciaModalNovidades();
 });
+
+function iniciaModalNovidades() {
+  const CHAVE = "novidades-visto";
+  const modal = $("#modal-novidades");
+  const form = $("#form-novidades");
+  const email = $("#novidades-email");
+  const enviar = $("#novidades-enviar");
+  const agoraNao = $("#novidades-agora-nao");
+  const fecharBtn = $("#novidades-fechar");
+  const abrirBtn = $("#abrir-novidades");
+  const estado = $("#novidades-estado");
+  const iframe = $("#resposta-novidades");
+  if (!modal || !form || !iframe) return;
+
+  let enviando = false;
+
+  const marcaVisto = () => {
+    try { localStorage.setItem(CHAVE, "1"); } catch (e) {}
+  };
+
+  const abrir = () => {
+    if (estado) {
+      estado.textContent = "";
+      estado.className = "estado-avisos modal-estado";
+    }
+    if (enviar) enviar.disabled = false;
+    if (typeof modal.showModal === "function") {
+      if (!modal.open) modal.showModal();
+    } else {
+      modal.setAttribute("open", "");
+    }
+    if (email) email.focus();
+  };
+
+  const fechar = () => {
+    marcaVisto();
+    if (typeof modal.close === "function") {
+      if (modal.open) modal.close();
+    } else {
+      modal.removeAttribute("open");
+    }
+  };
+
+  if (fecharBtn) fecharBtn.addEventListener("click", fechar);
+  if (agoraNao) agoraNao.addEventListener("click", fechar);
+  if (abrirBtn) abrirBtn.addEventListener("click", abrir);
+
+  modal.addEventListener("cancel", () => marcaVisto());
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) fechar();
+  });
+
+  form.addEventListener("submit", () => {
+    enviando = true;
+    if (enviar) enviar.disabled = true;
+    if (estado) {
+      estado.textContent = "Enviando…";
+      estado.className = "estado-avisos modal-estado";
+    }
+  });
+
+  iframe.addEventListener("load", () => {
+    if (!enviando) return;
+    enviando = false;
+    marcaVisto();
+    if (estado) {
+      estado.textContent = "E-mail registrado. Obrigado!";
+      estado.className = "estado-avisos modal-estado bom";
+    }
+    form.reset();
+    setTimeout(() => {
+      fechar();
+      if (enviar) enviar.disabled = false;
+    }, 1500);
+  });
+
+  let jaViu = false;
+  try { jaViu = Boolean(localStorage.getItem(CHAVE)); } catch (e) {}
+  if (!jaViu) {
+    setTimeout(abrir, 700);
+  }
+}

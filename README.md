@@ -18,9 +18,11 @@ Portaria CNPq nº 3.004/2026, e por isso os arquivos do gerador não podem conte
 `fetch`, `XMLHttpRequest`, `sendBeacon` nem `WebSocket` — nenhuma requisição,
 nem para a própria origem. A publicação é bloqueada se algum aparecer.
 
-O site não tem destino externo algum fora os links de rodapé, que são
-navegação e não envio: nenhum script publicado aqui contém endereço externo, e
-a publicação confere isso arquivo por arquivo antes de subir.
+O único envio externo opcional da página é o modal de novidades por e-mail
+(formulário HTML comum apontando diretamente para o Google Forms do projeto),
+que só dispara se o usuário optar por informar o e-mail e enviar — nada do que
+é digitado nos campos do gerador de declaração é lido ou enviado. A publicação
+confere arquivo por arquivo antes de subir.
 
 ## Este repositório é saída de publicação
 
