@@ -806,6 +806,7 @@ function iniciaModalNovidades() {
   const fecharBtn = $("#novidades-fechar");
   const abrirBtn = $("#abrir-novidades");
   const selo = $("#novidades-selo");
+  const agradecimento = $("#novidades-agradecimento");
   const estado = $("#novidades-estado");
   const iframe = $("#resposta-novidades");
   const saida = $("#saida");
@@ -841,6 +842,9 @@ function iniciaModalNovidades() {
       selo.textContent = aposEntrega
         ? "Declaração pronta · @ia_para_pesquisa"
         : "@ia_para_pesquisa";
+    }
+    if (agradecimento) {
+      agradecimento.hidden = !aposEntrega;
     }
     if (estado) {
       estado.textContent = "";

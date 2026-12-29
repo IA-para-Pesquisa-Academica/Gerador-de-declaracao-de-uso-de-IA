@@ -733,6 +733,14 @@ dialog.modal-novidades::backdrop {
   background: var(--papel);
 }
 
+.modal-agradecimento {
+  margin: 0 2rem 0.3rem 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--marinho);
+}
+
 .modal-novidades h2 {
   display: block;
   margin: 0 2rem 0.45rem 0;
