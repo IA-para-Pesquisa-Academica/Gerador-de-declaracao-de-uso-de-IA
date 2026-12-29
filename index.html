@@ -221,24 +221,33 @@ try { var t = localStorage.getItem("tema");
      da página; nunca lê nem envia os campos do gerador de declaração). -->
 <dialog id="modal-novidades" class="modal-novidades"
         aria-labelledby="modal-novidades-titulo">
+  <div class="modal-faixa" aria-hidden="true"></div>
   <div class="modal-caixa">
     <button type="button" class="modal-fechar" id="novidades-fechar"
             aria-label="Fechar" title="Fechar">&times;</button>
+    <div class="modal-cabeca">
+      <img class="modal-marca" src="logo.svg" width="28" height="28" alt=""
+           aria-hidden="true">
+      <span class="modal-selo" id="novidades-selo">@ia_para_pesquisa</span>
+    </div>
     <h2 id="modal-novidades-titulo">Gostaria de receber novidades sobre o projeto?</h2>
-    <p class="modal-ajuda">Preenchimento opcional. Apenas o e-mail informado
-    aqui é enviado ao Google Forms — nada do que você digita no gerador de
-    declaração sai do seu navegador.</p>
+    <p class="modal-ajuda">Avisos gratuitos sobre novas ferramentas abertas,
+    atualizações das portarias do CNPq/CAPES e o lançamento do livro.</p>
     <form id="form-novidades" method="POST" target="resposta-novidades"
           action="https://docs.google.com/forms/d/e/1FAIpQLScm9zhNjJETchjc0OAL1xG7yPVq1YXmYCKqPkUjqVvDeFQHfg/formResponse">
-      <label for="novidades-email">E-mail <span class="opcional">(opcional)</span>
+      <input type="hidden" name="fvv" value="1">
+      <input type="hidden" name="pageHistory" value="0">
+      <div class="modal-linha-envio">
         <input type="email" id="novidades-email" name="entry.588110838"
-               required autocomplete="email" placeholder="voce@universidade.br">
-      </label>
-      <div class="modal-acoes">
-        <button type="submit" class="btn" id="novidades-enviar">Receber novidades</button>
-        <button type="button" class="btn secundario" id="novidades-agora-nao">Agora não</button>
+               required autocomplete="email" aria-label="Seu e-mail"
+               placeholder="seu.email@universidade.br">
+        <button type="submit" class="btn modal-submit" id="novidades-enviar">Quero receber</button>
       </div>
       <p id="novidades-estado" class="estado-avisos modal-estado" role="status"></p>
+      <div class="modal-rodape">
+        <span class="modal-privacidade">Opcional · sem spam · só este e-mail vai ao Google Forms (nada do gerador sai do navegador).</span>
+        <button type="button" class="modal-dispensar" id="novidades-agora-nao">Agora não</button>
+      </div>
     </form>
     <iframe name="resposta-novidades" id="resposta-novidades" hidden
             title="Resposta do envio"></iframe>

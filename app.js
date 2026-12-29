@@ -804,17 +804,31 @@ function iniciaModalNovidades() {
   const agoraNao = $("#novidades-agora-nao");
   const fecharBtn = $("#novidades-fechar");
   const abrirBtn = $("#abrir-novidades");
+  const selo = $("#novidades-selo");
   const estado = $("#novidades-estado");
   const iframe = $("#resposta-novidades");
+  const saida = $("#saida");
+  const copiarBtn = $("#copiar");
+  const baixarBtn = $("#baixar");
   if (!modal || !form || !iframe) return;
 
   let enviando = false;
+  let timerAbertura = null;
+
+  const jaViu = () => {
+    try { return Boolean(localStorage.getItem(CHAVE)); } catch (e) { return false; }
+  };
 
   const marcaVisto = () => {
     try { localStorage.setItem(CHAVE, "1"); } catch (e) {}
   };
 
-  const abrir = () => {
+  const abrir = (aposEntrega) => {
+    if (selo) {
+      selo.textContent = aposEntrega
+        ? "Declaração pronta · @ia_para_pesquisa"
+        : "@ia_para_pesquisa";
+    }
     if (estado) {
       estado.textContent = "";
       estado.className = "estado-avisos modal-estado";
@@ -828,6 +842,15 @@ function iniciaModalNovidades() {
     if (email) email.focus();
   };
 
+  const agendarAposValor = () => {
+    if (jaViu() || modal.open) return;
+    if (timerAbertura) clearTimeout(timerAbertura);
+    timerAbertura = setTimeout(() => {
+      timerAbertura = null;
+      if (!jaViu() && !modal.open) abrir(true);
+    }, 600);
+  };
+
   const fechar = () => {
     marcaVisto();
     if (typeof modal.close === "function") {
@@ -839,7 +862,13 @@ function iniciaModalNovidades() {
 
   if (fecharBtn) fecharBtn.addEventListener("click", fechar);
   if (agoraNao) agoraNao.addEventListener("click", fechar);
-  if (abrirBtn) abrirBtn.addEventListener("click", abrir);
+  if (abrirBtn) abrirBtn.addEventListener("click", () => abrir(false));
+
+  // Abre no momento de maior reciprocidade: logo após a pessoa copiar ou
+  // baixar a declaração pronta (em vez de interromper 0,7 s ao carregar).
+  if (copiarBtn) copiarBtn.addEventListener("click", agendarAposValor);
+  if (baixarBtn) baixarBtn.addEventListener("click", agendarAposValor);
+  if (saida) saida.addEventListener("copy", agendarAposValor);
 
   modal.addEventListener("cancel", () => marcaVisto());
   modal.addEventListener("click", (e) => {
@@ -869,10 +898,4 @@ function iniciaModalNovidades() {
       if (enviar) enviar.disabled = false;
     }, 1500);
   });
-
-  let jaViu = false;
-  try { jaViu = Boolean(localStorage.getItem(CHAVE)); } catch (e) {}
-  if (!jaViu) {
-    setTimeout(abrir, 700);
-  }
 }
