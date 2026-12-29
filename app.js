@@ -796,7 +796,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function iniciaModalNovidades() {
-  const CHAVE = "novidades-visto";
+  const CHAVE_INSCRITO = "novidades-inscrito";
+  const CHAVE_SESSAO = "novidades-dispensado";
   const modal = $("#modal-novidades");
   const form = $("#form-novidades");
   const email = $("#novidades-email");
@@ -815,12 +816,24 @@ function iniciaModalNovidades() {
   let enviando = false;
   let timerAbertura = null;
 
-  const jaViu = () => {
-    try { return Boolean(localStorage.getItem(CHAVE)); } catch (e) { return false; }
+  const naoIncomodar = () => {
+    try {
+      return Boolean(localStorage.getItem(CHAVE_INSCRITO)) ||
+             Boolean(sessionStorage.getItem(CHAVE_SESSAO));
+    } catch (e) {
+      return false;
+    }
   };
 
-  const marcaVisto = () => {
-    try { localStorage.setItem(CHAVE, "1"); } catch (e) {}
+  const marcaDispensado = () => {
+    try { sessionStorage.setItem(CHAVE_SESSAO, "1"); } catch (e) {}
+  };
+
+  const marcaInscrito = () => {
+    try {
+      localStorage.setItem(CHAVE_INSCRITO, "1");
+      sessionStorage.setItem(CHAVE_SESSAO, "1");
+    } catch (e) {}
   };
 
   const abrir = (aposEntrega) => {
@@ -843,16 +856,16 @@ function iniciaModalNovidades() {
   };
 
   const agendarAposValor = () => {
-    if (jaViu() || modal.open) return;
+    if (naoIncomodar() || modal.open) return;
     if (timerAbertura) clearTimeout(timerAbertura);
     timerAbertura = setTimeout(() => {
       timerAbertura = null;
-      if (!jaViu() && !modal.open) abrir(true);
+      if (!naoIncomodar() && !modal.open) abrir(true);
     }, 600);
   };
 
   const fechar = () => {
-    marcaVisto();
+    marcaDispensado();
     if (typeof modal.close === "function") {
       if (modal.open) modal.close();
     } else {
@@ -870,7 +883,7 @@ function iniciaModalNovidades() {
   if (baixarBtn) baixarBtn.addEventListener("click", agendarAposValor);
   if (saida) saida.addEventListener("copy", agendarAposValor);
 
-  modal.addEventListener("cancel", () => marcaVisto());
+  modal.addEventListener("cancel", () => marcaDispensado());
   modal.addEventListener("click", (e) => {
     if (e.target === modal) fechar();
   });
@@ -887,7 +900,7 @@ function iniciaModalNovidades() {
   iframe.addEventListener("load", () => {
     if (!enviando) return;
     enviando = false;
-    marcaVisto();
+    marcaInscrito();
     if (estado) {
       estado.textContent = "E-mail registrado. Obrigado!";
       estado.className = "estado-avisos modal-estado bom";
